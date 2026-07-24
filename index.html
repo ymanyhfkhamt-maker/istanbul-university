@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Istanbul University Graduates</title>
+    <style>
+        :root {
+            --primary-color: #004b23;
+            --secondary-color: #ffd700;
+            --dark-color: #333;
+            --light-bg: #f9f9f9;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            height: 55px;
+            width: 55px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: white;
+            padding: 2px;
+            cursor: default;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            /* تحسين جودة عرض الشعارات */
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: high-quality;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--secondary-color);
+        }
+
+        nav button {
+            background: transparent;
+            border: 2px solid var(--secondary-color);
+            color: white;
+            padding: 8px 16px;
+            margin-left: 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .page {
+            display: none;
+            padding: 40px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            min-height: 70vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-section h2 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            padding-bottom: 20px;
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .doctor-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            object-position: top;
+            margin-bottom: 15px;
+        }
+
+        .doctor-card h3 {
+            margin: 5px 0 2px 0;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .doctor-card .specialty {
+            color: #555;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .doctor-card .quote {
+            color: #666;
+            font-size: 0.88rem;
+            font-style: italic;
+            padding: 0 18px;
+            line-height: 1.4;
+            border-top: 1px dashed #eee;
+            padding-top: 10px;
+        }
+
+        .verify-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .verify-container input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .verify-container input[type="text"]:focus {
+            border-color: var(--primary-color);
+        }
+
+        .verify-container button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .verify-container button:hover {
+            opacity: 0.9;
+        }
+
+        #certificateResult {
+            margin-top: 30px;
+            display: none;
+            text-align: center;
+        }
+
+        .cert-wrapper {
+            display: inline-block;
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            max-width: 100%;
+        }
+
+        #certificateResult img {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+            
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            image-rendering: high-quality;
+            filter: contrast(102%) brightness(101%);
+        }
+
+        .error-msg {
+            color: #d9534f;
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <!-- الشعار الأول عالي الدقة -->
+            <img src="https://i.postimg.cc/8zxWGpyj/IMG-20260724-005801-405.jpg" alt="Istanbul University Logo">
+            <!-- الشعار الثاني عالي الدقة -->
+            <img src="https://i.postimg.cc/rFF5CY0p/IMG-20260724-005801-495.jpg" alt="Ministry Logo">
+            <h1>Istanbul University Graduates</h1>
+        </div>
+        <nav>
+            <button onclick="switchPage('home', event)" class="active">Home</button>
+            <button onclick="switchPage('verify', event)">Verify Certificate</button>
+        </nav>
+    </header>
+
+    <div id="home" class="page active">
+        <div class="hero-section">
+            <h2>Faculty of Medicine Alumni & Distinguished Faculty</h2>
+            <p>"Medicine is an art based on science, compassion, and unwavering commitment. Honoring our outstanding medical professionals who lead healthcare with distinction worldwide."</p>
+        </div>
+
+        <div class="doctors-grid">
+            <div class="doctor-card">
+                <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=800&q=90" alt="Dr. Mehmet Oz">
+                <h3>Dr. Mehmet Yilmaz</h3>
+                <div class="specialty">Consultant Cardiothoracic Surgeon</div>
+                <div class="quote">"Healing starts with listening to the patient. Every beat of the heart is a story worth saving."</div>
+            </div>
+
+            <div class="doctor-card">
+                <img src="https://images.unsplash.com/photo-1594824813571-27a3f060ee06?auto=format&fit=crop&w=800&q=90" alt="Dr. Ayse Kaya">
+                <h3>Dr. Ayse Kaya</h3>
+                <div class="specialty">Professor of Pediatric Neurology</div>
+                <div class="quote">"The greatest reward in medicine is turning a child's pain into a bright, hopeful smile."</div>
+            </div>
+
+            <div class="doctor-card">
+                <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=800&q=90" alt="Dr. Can Demir">
+                <h3>Dr. Can Demir</h3>
+                <div class="specialty">Chief of Neurosurgery</div>
+                <div class="quote">"Precision and calm under pressure define excellence. Never stop learning, never give up hope."</div>
+            </div>
+
+            <div class="doctor-card">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=90" alt="Dr. Elif Arslan">
+                <h3>Dr. Elif Arslan</h3>
+                <div class="specialty">Consultant Oncologist</div>
+                <div class="quote">"Science gives us the tools, but empathy gives us the strength to fight every battle together."</div>
+            </div>
+
+            <div class="doctor-card">
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=90" alt="Dr. Tariq Sahin">
+                <h3>Dr. Tariq Sahin</h3>
+                <div class="specialty">Head of Emergency Medicine</div>
+                <div class="quote">"In the critical moments, preparation meets dedication. Saving lives is a daily duty."</div>
+            </div>
+
+            <div class="doctor-card">
+                <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=800&q=90" alt="Dr. Zeynep Celik">
+                <h3>Dr. Zeynep Celik</h3>
+                <div class="specialty">Specialist Orthopedic Surgeon</div>
+                <div class="quote">"Restoring mobility is restoring freedom. Always strive to rebuild lives with excellence."</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="verify" class="page">
+        <div class="verify-container">
+            <h2>Alumni Certificate Verification</h2>
+            <p>Please enter your unique certificate code below to view your official credentials.</p>
+            <p style="font-size: 0.85rem; color: #888;">(Hint code to try: <code>IU-CE-DP-2010-001234</code>)</p>
+            
+            <br>
+            <input type="text" id="codeInput" placeholder="Enter Code (e.g. IU-CE-DP-2010-001234)">
+            <br>
+            <button onclick="checkCode()">Verify & View Certificate</button>
+            
+            <div id="errorMsg" class="error-msg">Invalid Code! Please check your code and try again.</div>
+
+            <div id="ecertificateResult">
+                <div id="certificateResult">
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Verified Certificate:</h3>
+                    <div class="cert-wrapper">
+                        <img src="https://i.postimg.cc/5tvzNhTV/IMG-20260724-005801-672.jpg" alt="Official Graduation Certificate">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Istanbul University Graduates Portal. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function switchPage(pageId, event) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function checkCode() {
+            const inputVal = document.getElementById('codeInput').value.trim();
+            const resultDiv = document.getElementById('certificateResult');
+            const errorMsg = document.getElementById('errorMsg');
+
+            const targetCode = "IU-CE-DP-2010-001234";
+
+            if (inputVal === targetCode) {
+                resultDiv.style.display = 'block';
+                errorMsg.style.display = 'none';
+            } else {
+                resultDiv.style.display = 'none';
+                errorMsg.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
